@@ -7,6 +7,7 @@ module TopFile (
 );
     wire clk_1MHz;
     wire [14:0] actual_measurement;
+    wire new_meas;
     wire [11:0] distance_bcd;
     wire [3:0]  err_echo, err_dist;
     wire [3:0]  err_num = (err_echo != 4'd0) ? err_echo : err_dist;
@@ -30,13 +31,15 @@ module TopFile (
         .trig(trig),
         .echo_signal(echo),
         .actual_measurement(actual_measurement),
-        .err_num(err_echo)
+        .err_num(err_echo),
+        .new_meas(new_meas)
     );
 
     distance dist (
         .clk_1MHz(clk_1MHz),
         .reset(reset),
         .actual_measurement(actual_measurement),
+        .new_meas(new_meas),  
         .distance(distance_bcd),
         .err_num(err_dist)
     );

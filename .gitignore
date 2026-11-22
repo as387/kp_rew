@@ -1,11 +1,23 @@
-# Скомпилированные файлы симуляции
-sim
-*.exe
+# Папки и файлы, создаваемые Quartus (мусор)
+db/
+incremental_db/
+simulation/
+*.rpt
+*.summary
+*.sof
+*.pof
+*.bak
+*.done
+*.dpf
+*.pin
+*.qws
 
-# Файлы выводов симулятора (диаграммы волн)
-dump.vcd
-*.vcd
+# Сам файл .gitignore (обычно его НЕ игнорируют, но если вы просили)
+.gitignore
 
-# Временные файлы компиляторов и IDE
-*.log
-.vscode/
+# Тестбенч (если вы не хотите заливать его на GitHub)
+TopFile_tb.v
+
+# Системные файлы
+.DS_Store
+Thumbs.db

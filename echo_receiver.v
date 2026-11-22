@@ -4,7 +4,8 @@ module echo_receiver (
     input wire echo_signal,
     input wire trig,
     output wire [14:0] actual_measurement,
-    output reg [3:0] err_num
+    output reg [3:0] err_num,
+    output reg new_meas
 );
 
     reg meta_trig;
@@ -39,12 +40,15 @@ module echo_receiver (
             actual <= 15'b0;
             silence_measurement <= 16'd0;
             err_num <= 4'b0;
+            new_meas <= 1'b0;
         end else begin
             old <= sinc_trig;
+            new_meas <= 1'b0;
             if (trig_rise) begin
                 measurement <= 15'b0;
                 silence_measurement <= 16'd0;
                 err_num <= 4'b0;
+                
             end else if (sinc_trig == 1'b1) begin
                 silence_measurement <= 16'd0;
                 if (measurement < 15'd32767) begin
@@ -52,6 +56,7 @@ module echo_receiver (
                 end else err_num <= 4'd2;
 
             end else if (old == 1'b1) begin
+                new_meas <= 1'b1; 
                 silence_measurement <= 16'd0;
                 actual <= measurement;
                 measurement <= 15'b0;
