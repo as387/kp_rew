@@ -9,8 +9,8 @@ module echo_receiver (
 
     reg meta_trig;
     reg sinc_trig;
-
     reg trig_old;
+
     always @(posedge clk_1MHz or posedge reset)
         if (reset) trig_old <= 1'b0;
         else       trig_old <= trig;
@@ -56,7 +56,7 @@ module echo_receiver (
                 actual <= measurement;
                 measurement <= 15'b0;
             end else begin
-                if (silence_measurement < 16'd60000)
+                if (silence_measurement < 16'd28000)
                     silence_measurement <= silence_measurement + 16'd1;
                 else 
                     err_num <= 4'd1;
@@ -64,6 +64,6 @@ module echo_receiver (
         end
     end
 
-    assign actual_measurement = actual;
+        assign actual_measurement = actual;
 
 endmodule

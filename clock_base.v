@@ -3,7 +3,7 @@ module clock_base #(
 ) (
     input wire clk_50Meg,
     input wire reset,
-    output wire clk_counter    // выход 1 МГц
+    output wire clk_counter    // выход 1 МГц  
 );
     
     reg [5:0] counter1;         // счетчик 1 МГц
