@@ -28,10 +28,11 @@ module echo_receiver (
         end
     end
 
-    reg old;
+    reg        old;
     reg [14:0] measurement;
     reg [15:0] silence_measurement;
     reg [14:0] actual;
+    reg        got_echo;    // чтобы E01 не перебивало сигнал вывода если echo пришел 
 
     always @(posedge clk_1MHz or posedge reset) begin
         if (reset) begin
@@ -41,6 +42,7 @@ module echo_receiver (
             silence_measurement <= 16'd0;
             err_num <= 4'b0;
             new_meas <= 1'b0;
+            got_echo <= 1'b0;
         end else begin
             old <= sinc_trig;
             new_meas <= 1'b0;
@@ -48,8 +50,10 @@ module echo_receiver (
                 measurement <= 15'b0;
                 silence_measurement <= 16'd0;
                 err_num <= 4'b0;
+                got_echo <= 1'b0;
                 
             end else if (sinc_trig == 1'b1) begin
+                got_echo <= 1'b1;
                 silence_measurement <= 16'd0;
                 if (measurement < 15'd32767) begin
                     measurement <= measurement + 15'b1;
@@ -60,7 +64,7 @@ module echo_receiver (
                 silence_measurement <= 16'd0;
                 actual <= measurement;
                 measurement <= 15'b0;
-            end else begin
+            end else if (!got_echo) begin
                 if (silence_measurement < 16'd28000)
                     silence_measurement <= silence_measurement + 16'd1;
                 else 
