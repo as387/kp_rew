@@ -45,6 +45,7 @@ module TopFile (
     );
 
     display disp (
+        .trig(trig),
         .clk_1MHz(clk_1MHz),
         .reset(reset),
         .distance(distance_bcd),
