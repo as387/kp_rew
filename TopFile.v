@@ -1,9 +1,14 @@
 module TopFile (
-    input  wire clk_50Meg,
-    input  wire reset,
-    output wire [15:0] data,
-    output wire trig,
-    input  wire echo
+    input  wire        clk_50Meg,
+    input  wire        reset,
+    output wire        trig,
+    input  wire        echo,
+    output wire [6:0]  HEX0_D,
+    output wire [6:0]  HEX1_D,
+    output wire [6:0]  HEX2_D,
+    output wire        HEX0_DP,
+    output wire        HEX1_DP,
+    output wire        HEX2_DP
 );
     wire clk_1MHz;
     wire [14:0] actual_measurement;
@@ -39,20 +44,24 @@ module TopFile (
         .clk_1MHz(clk_1MHz),
         .reset(reset),
         .actual_measurement(actual_measurement),
-        .new_meas(new_meas),  
+        .new_meas(new_meas),
         .distance(distance_bcd),
         .err_num(err_dist)
     );
 
     display disp (
-        .trig(trig),
         .clk_1MHz(clk_1MHz),
         .reset(reset),
+        .trig(trig),
         .distance(distance_bcd),
         .err_num(err_num),
-        .finish_signal(finish_signal)
+        .finish_signal(finish_signal),
+        .hex0(HEX0_D),
+        .hex1(HEX1_D),
+        .hex2(HEX2_D)
     );
 
-    assign data = {4'b0, finish_signal};
-
+    assign HEX0_DP = 1'b1;
+    assign HEX1_DP = 1'b1;
+    assign HEX2_DP = 1'b1;
 endmodule
