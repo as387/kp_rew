@@ -1,3 +1,4 @@
+// для запуска iverilog + gtkwave
 // function rr { cls; iverilog -o sim clock_base.v display.v distance.v echo_receiver.v TopFile.v trig_generator.v .\testbanch\main_tb_universal.v; if ($LASTEXITCODE -eq 0) { vvp sim; if (Test-Path "UZD.vcd") { gtkwave UZD.vcd } } }
 
 `timescale 1ns / 1ns            // такт 50 МГц длится 20 нс
@@ -86,3 +87,33 @@ TopFile uut (.clk_50Meg(clk_50Meg), .reset(reset), .trig(trig), .echo(echo), .HE
 
 endmodule
 
+/*                      для запуска в квартус + модел сим
+function rr_q {
+    cls
+
+    $msim = "C:\altera\90\modelsim_ase\win32aloem"   # при необходимости поправьте путь
+
+    if (-not (Test-Path "$msim\vlib.exe")) {
+        Write-Host "ModelSim-Altera не найден: $msim" -ForegroundColor Red
+        return
+    }
+
+    & "$msim\vlib.exe" work
+
+    & "$msim\vlog.exe" -work work `
+        clock_base.v `
+        display.v `
+        distance.v `
+        echo_receiver.v `
+        TopFile.v `
+        trig_generator.v `
+        .\testbanch\main_tb_universal.v
+
+    if ($LASTEXITCODE -eq 0) {
+        & "$msim\vsim.exe" work.main_tb_universal -do "add wave -r /*; run -all"
+    }
+    else {
+        Write-Host "Ошибка компиляции vlog (код $LASTEXITCODE)" -ForegroundColor Red
+    }
+}
+*/
